@@ -13,6 +13,9 @@ with sync_playwright() as p:
    vertical=c.new_page();vertical.add_init_script("Object.defineProperties(window,{screenX:{value:0},screenY:{value:800},outerWidth:{get:()=>innerWidth},outerHeight:{get:()=>innerHeight}})");vertical.goto(base);page.wait_for_function("document.querySelector('#connection').textContent.includes('bottom')");page.mouse.move(650,580);page.mouse.down();page.mouse.move(650,750);page.mouse.up();page.wait_for_function("document.querySelector('#telemetry').textContent.includes('Sent 2')");vertical.wait_for_function("document.querySelector('#telemetry').textContent.includes('Received 1')");vertical.close();page.wait_for_function("document.querySelector('#connection').textContent.includes('0 peer')")
   assert not errors,errors
   page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' horizontal overflow'
+  for width,height in [(320,700),(768,1024),(1024,768),(1440,900)]:
+   page.set_viewport_size({'width':width,'height':height});page.wait_for_timeout(80);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' overflow at '+str(width)
+  page.locator('#compact').click();assert page.locator('#guidance').is_hidden();page.locator('#compact').click();assert page.locator('#guidance').is_visible()
   assert not errors,errors
   print(name,'browser smoke PASS',flush=True);c.close()
  b.close()

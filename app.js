@@ -21,7 +21,7 @@ channel.onmessage=({data:m})=>{
 };
 function newBall(b){gen={n:++clock,id};pending=null;received.clear();ball=b;send('reset');heartbeatMessage()}
 function spawn(){newBall({x:innerWidth/2,y:innerHeight/2,vx:260,vy:95});status('Ball spawned')}
-$('spawn').onclick=spawn;$('open').onclick=()=>{const width=Math.min(650,screen.availWidth/2);const p=window.open(location.href,'_blank','popup,width='+width+',height=650,left='+Math.round(screenX+outerWidth)+',top='+screenY);if(!p)status('Popup blocked. Open the same URL in another window.')};$('identity').textContent=id.slice(0,8);
+$('spawn').onclick=spawn;$('open').onclick=()=>{const left=screen.availLeft??0,top=screen.availTop??0,sw=screen.availWidth,sh=screen.availHeight,width=Math.max(300,Math.floor(sw/2)-16),height=Math.max(300,sh-100);const hasRight=screenX+outerWidth+width<=left+sw;const x=hasRight?Math.round(screenX+outerWidth):left+Math.floor(sw/2);const p=window.open(location.href,'_blank','popup,width='+width+',height='+height+',left='+x+',top='+top);if(!p){status('Popup blocked. Open the same URL in another window.');return}status('Peer opened. Snap this window to the left half, and the peer to the right half.')};$('identity').textContent=id.slice(0,8);$('compact').onclick=()=>{const hidden=$('hud').classList.toggle('compact');$('compact').setAttribute('aria-expanded',String(!hidden));$('compact').textContent=hidden?'Show setup details':'Hide setup details'};
 function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);if(ball)ball=Engine.fit(ball,innerWidth,innerHeight);announce()}window.addEventListener('resize',resize);
 canvas.addEventListener('pointerdown',e=>{if(drag)return;drag={x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){drag.px=e.clientX;drag.py=e.clientY}});
@@ -35,7 +35,7 @@ function loop(now){
  for(const e of edges)for(const p of links[e]){const [from,to]=Engine.segment(own,p,e);ctx.fillStyle='#58a6ff';ctx.shadowColor='#58a6ff';ctx.shadowBlur=18;if(e==='left')ctx.fillRect(0,from,5,to-from);if(e==='right')ctx.fillRect(w-5,from,5,to-from);if(e==='top')ctx.fillRect(from,0,to-from,5);if(e==='bottom')ctx.fillRect(from,h-5,to-from,5);ctx.shadowBlur=0}
  if(ball){ctx.fillStyle='#83bcff';ctx.beginPath();ctx.arc(ball.x,ball.y,12,0,Math.PI*2);ctx.fill()}
  if(drag){ctx.strokeStyle='#f8c477';ctx.beginPath();ctx.moveTo(drag.x,drag.y);ctx.lineTo(drag.px,drag.py);ctx.stroke()}
- const info=peers.size+' peer(s) · '+(edges.filter(e=>links[e].length).join(', ')||'No adjacent edges')+(ball?' · ball here':pending?' · transfer pending':'');if($('connection').textContent!==info)$('connection').textContent=info;
+ const info=peers.size+' peer(s) · '+(edges.filter(e=>links[e].length).join(', ')||'No adjacent edges')+(ball?' · ball here':pending?' · transfer pending':'');if($('connection').textContent!==info)$('connection').textContent=info;const geometry='Window '+Math.round(own.x)+', '+Math.round(own.y)+' · '+own.w+' × '+own.h+' px';if($('geometry').textContent!==geometry)$('geometry').textContent=geometry;
  const telemetry='Sent '+sent+' · Received '+handoffs+' · '+(ball?Math.round(Math.hypot(ball.vx,ball.vy))+' px/s':'No local ball');if($('telemetry').textContent!==telemetry)$('telemetry').textContent=telemetry;
  frame=requestAnimationFrame(loop)
 }
