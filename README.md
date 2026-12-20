@@ -4,7 +4,17 @@ Multi-window ball physics using BroadcastChannel.
 
 [Official challenge brief](https://geekhaven-scriptwars-2026.vercel.app/tasks/portal-tab)
 
-## Working application\n\n![PortalTab real Chromium screenshot](screenshot.jpg)\n\n![Sender window after acknowledged handoff](screenshot-sender.jpg)\n\nThe two screenshots are separate real Chromium pages with controlled screen coordinates in the test harness.\n\n[Passing browser and engine verification run](https://github.com/Gaushik2008/PortalTab/actions/runs/50609263193).\n\n## Run locally
+## Working application
+
+![PortalTab real Chromium screenshot](screenshot.jpg)
+
+![Sender window after acknowledged handoff](screenshot-sender.jpg)
+
+The two screenshots are separate real Chromium pages with controlled screen coordinates in the test harness.
+
+[Passing browser and engine verification run](https://github.com/Gaushik2008/PortalTab/actions/runs/50609474991).
+
+## Run locally
 Open an HTTP server in the repository:
 ```sh
 python3 -m http.server 8000
@@ -22,6 +32,18 @@ Visit http://localhost:8000. All application code is vanilla HTML, CSS and JavaS
 
 ### Limitations
 Browser chrome offsets are estimates; browser zoom, OS window scaling, background throttling and unusual multi-monitor layouts may affect alignment. Distributed handoff is best-effort; a peer that closes during delivery may lose the ball. Reset recovers it. Real Chromium cross-tab transfer and peer close were tested with controlled, simulated window geometry. Actual desktop window chrome and OS placement still require manual testing.
+
+## Challenge acceptance evidence
+
+| Area | Implementation |
+|---|---|
+| Physics | Delta-time canvas animation and click-and-flick |
+| Peer discovery | BroadcastChannel heartbeats and geometry |
+| Handoff | Coordinates and velocity preserved; acknowledgement plus deduplication |
+| Peer loss | Heartbeat expiry and manual reset |
+| Optional stories | Vertical handoff and multiple peers |
+
+The passing verification run covers engine regressions, simulated DOM interactions, actual Chromium smoke tests and 390px layout overflow checks. See the limitations below for remaining edge cases.
 
 ## Tests
 ```sh
