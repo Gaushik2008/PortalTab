@@ -1,1 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PortalTab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head><body><main><header><div><h1>PortalTab</h1><p>Cross-window physics sandbox</p></div><span class="muted">Script Wars 2026</span></header><canvas id="arena" aria-label="Ball physics sandbox"></canvas><div id="hud"><strong>PortalTab</strong><span id="identity"></span><span id="connection"></span><span id="telemetry"></span><button id="spawn">Reset / Spawn Ball</button><button id="open">Open peer window</button><p id="guidance">Open a peer window, then use your OS split-screen controls to place both windows side by side. Drag on the grid to launch.</p><div id="geometry" aria-label="Window geometry"></div><button id="compact" type="button" aria-expanded="true">Hide setup details</button><output id="status" aria-live="polite"></output></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PortalTab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="arena" aria-label="Ball physics sandbox"></canvas>
+  <section id="hud" aria-label="Portal controls">
+    <div class="hud-heading"><h1>PortalTab</h1><span id="identity" aria-label="Window identifier"></span></div>
+    <div id="connection"></div>
+    <div id="telemetry"></div>
+    <div class="actions"><button id="spawn">Reset / spawn ball</button><button id="open" class="primary">Open peer window</button></div>
+    <div class="setup">
+      <p id="guidance">Place two browser windows side by side using your OS window controls. Drag anywhere on the grid to launch a ball across an adjacent edge.</p>
+      <div id="geometry" aria-label="Window geometry"></div>
+    </div>
+    <button id="compact" type="button" aria-expanded="true">Hide setup details</button>
+    <output id="status" aria-live="polite"></output>
+  </section>
+</main>
+</body>
+</html>
