@@ -4,7 +4,7 @@ Multi-window ball physics using BroadcastChannel.
 
 [Official challenge brief](https://geekhaven-scriptwars-2026.vercel.app/tasks/portal-tab)
 
-## Run locally
+## Working application\n\n![PortalTab real Chromium screenshot](screenshot.jpg)\n\n![Sender window after acknowledged handoff](screenshot-sender.jpg)\n\nThe two screenshots are separate real Chromium pages with controlled screen coordinates in the test harness.\n\n[Passing browser and engine verification run](https://github.com/Gaushik2008/PortalTab/actions/runs/50609263193).\n\n## Run locally
 Open an HTTP server in the repository:
 ```sh
 python3 -m http.server 8000
@@ -21,7 +21,7 @@ Visit http://localhost:8000. All application code is vanilla HTML, CSS and JavaS
 2. In `loop()`, after a collision and valid destination are detected, the source clears ball ownership before posting the message. The receiver checks target ID and a bounded deduplication set. A reset creates a globally ordered generation, rejects stale messages and clears peer ownership. Handoffs carry a unique token and retry until acknowledgement or a bounded timeout; duplicates are acknowledged without spawning again. `beforeunload` sends bye and tears down listeners and timers.
 
 ### Limitations
-Browser chrome offsets are estimates; browser zoom, OS window scaling, background throttling and unusual multi-monitor layouts may affect alignment. Distributed handoff is best-effort; a peer that closes during delivery may lose the ball. Reset recovers it. Physical cross-window transfer and heartbeat timing still require manual Chromium testing.
+Browser chrome offsets are estimates; browser zoom, OS window scaling, background throttling and unusual multi-monitor layouts may affect alignment. Distributed handoff is best-effort; a peer that closes during delivery may lose the ball. Reset recovers it. Real Chromium cross-tab transfer and peer close were tested with controlled, simulated window geometry. Actual desktop window chrome and OS placement still require manual testing.
 
 ## Tests
 ```sh
@@ -29,7 +29,7 @@ node --check engine.js
 node --check app.js
 node test.js
 ```
-Expanded engine tests and simulated DOM integration smoke checks passed in the development environment. A real Chromium executable was unavailable locally; physical pointer workflows, visual layout, browser console, and deployed behavior are not certified. DOM smoke checks use a simulated DOM, not a browser.
+Expanded engine tests, simulated DOM integration and real Chromium smoke checks passed on GitHub Actions. Browser smoke exercised the primary workflow, checked JavaScript console/page errors, and checked horizontal overflow at 390px. This is targeted verification, not proof of every possible browser/device combination.
 
 ## Judge demo (60 seconds)
 Open peer window, arrange the windows side by side, wait for the overlapping edge to glow, then drag and release a ball toward it. The sent counter advances upon acknowledgement. Try vertical alignment and close the peer to observe timeout. Reset recovers an uncertain transfer.
@@ -40,9 +40,9 @@ Open peer window, arrange the windows side by side, wait for the overlapping edg
 Run the optional DOM integration smoke test with Node.js and jsdom installed in the testing environment: `node dom_smoke.cjs`. This dependency is used only for tests, never by the application.
 
 ## Deployment
-Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add a real screenshot or short recording and the deployed URL to this README.
+Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add the deployed URL to this README.
 
 ## Submission status
-Source implementation and local tests completed. Live deployment URL and actual screenshots are pending; no claim of final judging readiness. Verify organizer AI-assistance/disclosure rules before submitting. Implementation was AI-assisted.
+Source implementation, local tests, Chromium CI and screenshot evidence completed. Live deployment URL is still pending; no claim of final judging readiness. Verify organizer AI-assistance/disclosure rules before submitting. Implementation was AI-assisted.
 
-Optional browser smoke script: install Playwright for Python and Chromium in your test environment (not application dependencies), start the local server, and run `python browser_smoke.py`. It captures a screenshot after interaction checks. This script is supplied but has not run successfully here because Chromium is missing.
+Optional browser smoke script: install Playwright for Python and Chromium in your test environment (not application dependencies), start the local server, and run `python browser_smoke.py`. It captures a screenshot after interaction checks. The script passed in GitHub Actions; local execution requires a supported Chromium installation.
